@@ -40,7 +40,7 @@ CREATE TABLE `cart_items` (
   KEY `FK1re40cjegsfvw58xrkdp6bac6` (`product_id`),
   CONSTRAINT `FK1re40cjegsfvw58xrkdp6bac6` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`),
   CONSTRAINT `FK709eickf3kc0dujx3ub9i7btf` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -62,7 +62,7 @@ CREATE TABLE `order_items` (
   PRIMARY KEY (`id`),
   KEY `FKbioxgbv59vetrxe0ejfubep1w` (`order_id`),
   CONSTRAINT `FKbioxgbv59vetrxe0ejfubep1w` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -89,7 +89,7 @@ CREATE TABLE `orders` (
   PRIMARY KEY (`id`),
   KEY `FK32ql8ubntj5uh44ph9659tiih` (`user_id`),
   CONSTRAINT `FK32ql8ubntj5uh44ph9659tiih` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -131,6 +131,7 @@ CREATE TABLE `products` (
   `rating` double DEFAULT NULL,
   `stock` int DEFAULT NULL,
   `trending` bit(1) NOT NULL,
+  `gallery_images` varchar(5000) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -168,7 +169,7 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-11 11:11:01
+-- Dump completed on 2026-12-11 14:20:08
 
 USE shopease_db;
 -- MySQL dump 10.13  Distrib 8.0.43, for Win64 (x86_64)
@@ -194,7 +195,7 @@ USE shopease_db;
 
 LOCK TABLES `products` WRITE;
 /*!40000 ALTER TABLE `products` DISABLE KEYS */;
-INSERT INTO `products` (`id`, `category`, `description`, `featured`, `image_url`, `name`, `original_price`, `price`, `rating`, `stock`, `trending`) VALUES (1,'Electronics','Premium wireless headphones with immersive sound.',_binary '','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600','Studio Wireless Headphones',3999.00,2499.00,4.8,27,_binary ''),(2,'Footwear','Comfortable everyday sneakers with a modern design.',_binary '','https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600','Classic Sneakers',2999.00,1999.00,4.5,37,_binary ''),(3,'Accessories','Elegant wrist watch designed for everyday style.',_binary '','https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600','Premium Wrist Watch',4999.00,3499.00,4.7,25,_binary '\0'),(4,'Accessories','Stylish backpack for travel and daily use.',_binary '\0','https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600','Urban Backpack',2199.00,1499.00,4.6,33,_binary ''),(5,'Fashion','Soft cotton fabric with a comfortable fit.',_binary '','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600','Classic Cotton T-Shirt',1299.00,799.00,4.4,50,_binary '\0'),(6,'Accessories','Stylish sunglasses with UV protection.',_binary '\0','https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600','Premium Sunglasses',1599.00,999.00,4.5,30,_binary '');
+INSERT INTO `products` (`id`, `category`, `description`, `featured`, `image_url`, `name`, `original_price`, `price`, `rating`, `stock`, `trending`, `gallery_images`) VALUES (1,'Electronics','Premium wireless headphones with immersive sound.',0x01,'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600','Studio Wireless Headphones',3999.00,2499.00,4.8,26,0x01,'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600,https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600'),(2,'Footwear','Comfortable everyday sneakers with a modern design.',0x01,'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600','Classic Sneakers',2999.00,1999.00,4.5,37,0x01,'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600,https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600'),(3,'Accessories','Elegant wrist watch designed for everyday style.',0x01,'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600','Premium Wrist Watch',4999.00,3499.00,4.7,25,0x00,'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600,https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600'),(4,'Accessories','Stylish backpack for travel and daily use.',0x00,'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600','Urban Backpack',2199.00,1499.00,4.6,33,0x01,'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600,https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600'),(5,'Fashion','Soft cotton fabric with a comfortable fit.',0x01,'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600','Classic Cotton T-Shirt',1299.00,799.00,4.4,50,0x00,'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600,https://images.unsplash.com/photo-1503341504425-f4d931c73058?w=600'),(6,'Accessories','Stylish sunglasses with UV protection.',0x00,'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600','Premium Sunglasses',1599.00,999.00,4.5,30,0x01,'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600,https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=600');
 /*!40000 ALTER TABLE `products` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -207,4 +208,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-11 11:11:17
+-- Dump completed on 2026-12-11 14:20:19

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -19,6 +19,7 @@ import { useCart } from '../context/CartContext';
 import CustomButton from '../components/CustomButton';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
+import ProductImageCarousel from '../components/ProductImageCarousel';
 
 const formatPrice = (price) =>
   '₹' + Number(price || 0).toLocaleString('en-IN');
@@ -179,25 +180,11 @@ export default function ProductDetailsScreen({ navigation, route }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
-        <View style={styles.imageContainer}>
-          <Image
-            source={{ uri: product.imageUrl }}
-            style={styles.productImage}
-            resizeMode="cover"
-          />
-
-          {discount > 0 && (
-            <View style={styles.discountBadge}>
-              <Text style={styles.discountText}>
-                {discount}% OFF
-              </Text>
-            </View>
-          )}
-        </View>
-
-        <View style={styles.imageIndicator}>
-          <View style={styles.activeDot} />
-        </View>
+        <ProductImageCarousel
+          key={product.id}
+          product={product}
+          discount={discount}
+        />
 
         <View style={styles.categoryRow}>
           <Text style={styles.category}>

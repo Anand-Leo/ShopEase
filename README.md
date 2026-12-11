@@ -351,7 +351,7 @@ directory.
   A real online payment gateway is not integrated.
 - Password reset uses a development-only reset token
   displayed in the backend console instead of email delivery.
-- Each sample product currently has one product image.
+- Sample products include multiple images in a swipeable gallery.
 - Product images require an internet connection.
 - The application uses a local backend over HTTP for
   development and demonstration.
@@ -363,7 +363,7 @@ directory.
 - Online payment gateway integration
 - Email-based password reset
 - Wishlist functionality
-- Multiple product images
+- Advanced product image zoom and full-screen gallery
 - Multiple saved delivery addresses
 - Admin dashboard
 - Push notifications
@@ -416,3 +416,13 @@ integration, authentication and modern user interface design.
 ### Featured Products
 
 <img src="screenshots/16-featured-products.jpeg" width="280">
+
+### Product Image Carousel
+
+Swipeable product gallery with dynamic pagination,
+navigation arrows, and an image counter.
+
+<p align="center">
+  <img src="screenshots/17-carousel-second.jpeg" width="260" alt="Product carousel second image" />
+  <img src="screenshots/18-carousel-third.jpeg" width="260" alt="Product carousel third image" />
+</p>

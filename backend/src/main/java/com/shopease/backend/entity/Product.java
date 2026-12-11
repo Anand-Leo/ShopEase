@@ -34,6 +34,9 @@ public class Product {
     @Column(length = 1000)
     private String imageUrl;
 
+    @Column(length = 5000)
+    private String galleryImages;
+
     private Double rating;
 
     private Integer stock;

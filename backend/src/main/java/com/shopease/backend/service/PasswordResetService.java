@@ -5,6 +5,7 @@ import com.shopease.backend.entity.*;
 import com.shopease.backend.repository.*;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,6 +31,18 @@ public class PasswordResetService {
     private final PasswordResetTokenRepository tokenRepository;
     private final PasswordEncoder passwordEncoder;
 
+    @Value("${app.password-reset.demo-enabled:false}")
+    private boolean demoEnabled;
+
+    private void requireDemoMode() {
+        if (!demoEnabled) {
+            throw new ResponseStatusException(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "Password recovery is currently unavailable."
+            );
+        }
+    }
+
     private String hashToken(String token) {
         try {
             return HexFormat.of().formatHex(
@@ -43,6 +56,8 @@ public class PasswordResetService {
 
     public Map<String, String> forgotPassword(
             ForgotPasswordRequest request) {
+
+        requireDemoMode();
 
         String email = request.getEmail()
             .trim().toLowerCase(Locale.ROOT);
@@ -84,6 +99,8 @@ public class PasswordResetService {
 
     public Map<String, String> resetPassword(
             ResetPasswordRequest request) {
+
+        requireDemoMode();
 
         PasswordResetToken resetToken = tokenRepository
             .findByToken(hashToken(request.getToken().trim()))

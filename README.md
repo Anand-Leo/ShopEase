@@ -1,5 +1,24 @@
 # ShopEase - Full Stack E-Commerce Mobile Application
 
+
+## Download Android Application
+
+[![Download ShopEase APK](https://img.shields.io/badge/Download-ShopEase.apk-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Anand-Leo/ShopEase/releases/download/v1.0.0/ShopEase.apk)
+
+**Version:** 1.0.0 | **Platform:** Android | **Size:** 76.1 MB
+
+Download, install and start shopping directly.
+
+- No Expo Go required
+- No source code compilation required
+- No local backend setup required
+- Internet connection required
+
+[View Release and Installation Instructions](https://github.com/Anand-Leo/ShopEase/releases/tag/v1.0.0)
+
+---
+
+
 ShopEase is a modern, full-stack e-commerce mobile application
 that provides a seamless shopping experience, from product
 discovery to order placement.
